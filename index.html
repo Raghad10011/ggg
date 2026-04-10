@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Arcade Quiz</title>
+
+<style>
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: #623C8F;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+/* النجوم */
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size:40px 40px;
+  opacity:.15;
+  animation:moveStars 80s linear infinite;
+}
+
+@keyframes moveStars{
+  from{transform:translateY(0)}
+  to{transform:translateY(-1000px)}
+}
+
+/* جهاز الآركيد */
+.arcade-container{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  height:100vh;
+}
+
+.arcade-img{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* محتوى الشاشة */
+.content{
+  position:absolute;
+  top:24%;
+  left:50%;
+  transform:translateX(-50%);
+
+  width:52%;
+  text-align:center;
+
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* السؤال */
+.question{
+  font-size:16px;
+  color:#111;
+}
+
+/* الخيارات */
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.option{
+  background:#d1d5db;
+  padding:6px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.2s;
+  font-size:14px;
+}
+
+.option:hover{
+  background:#cbd5f5;
+  transform:scale(1.05);
+}
+
+/* الأزرار */
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin-top:5px;
+}
+
+.controls button{
+  border:none;
+  padding:6px 12px;
+  border-radius:8px;
+  background:#623C8F;
+  color:white;
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* موبايل */
+@media(max-width:768px){
+
+.content{
+  width:58%;
+  top:23%;
+}
+
+.question{
+  font-size:4vw;
+}
+
+.option{
+  font-size:3.5vw;
+  padding:2.5vw;
+}
+
+.controls button{
+  font-size:3vw;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="arcade-container">
+
+<img src="https://i.imgur.com/iHKHWpF.jpeg" class="arcade-img">
+
+<div class="content">
+
+<div class="question" id="question"></div>
+
+<div class="options" id="options"></div>
+
+<div class="controls">
+<button onclick="nextQuestion()">Next</button>
+<button onclick="restartGame()">Restart</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+
+{
+q:"كم عدد كواكب المجموعة الشمسية؟",
+options:["7","8","9","10"],
+answer:1
+},
+
+{
+q:"عاصمة السعودية؟",
+options:["جدة","الرياض","مكة","الدمام"],
+answer:1
+},
+
+{
+q:"2 + 2 = ؟",
+options:["3","4","5","6"],
+answer:1
+}
+
+];
+
+let current=0;
+
+function loadQuestion(){
+
+const q=questions[current];
+
+document.getElementById("question").innerText=q.q;
+
+const optionsDiv=document.getElementById("options");
+optionsDiv.innerHTML="";
+
+q.options.forEach((opt,index)=>{
+
+const div=document.createElement("div");
+
+div.classList.add("option");
+div.innerText=opt;
+
+div.onclick=()=>{
+
+if(index===q.answer){
+div.style.background="green";
+}
+else{
+div.style.background="red";
+}
+
+setTimeout(()=>{
+nextQuestion();
+},700);
+
+};
+
+optionsDiv.appendChild(div);
+
+});
+
+}
+
+function nextQuestion(){
+current=(current+1)%questions.length;
+loadQuestion();
+}
+
+function restartGame(){
+current=0;
+loadQuestion();
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
